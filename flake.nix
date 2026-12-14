@@ -13,7 +13,7 @@
       type = "github";
       owner = "llvm";
       repo = "llvm-project";
-      rev = "e297b52ec9d8b5c38042e53ae5650922717970cd";
+      rev = "a2ff16f7bae77afb252dc54dc7df4b6a9df12e35";
       flake = false;
     };
 

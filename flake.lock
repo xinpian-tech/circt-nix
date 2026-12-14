@@ -3,11 +3,11 @@
     "circt-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1790966098,
-        "narHash": "sha256-Kp++jZ1ws3rAmXPKXtW2Ep26JfcmFcYChVxxaafvzj0=",
+        "lastModified": 1797209967,
+        "narHash": "sha256-ewRtgit4R7bml9SASnxT38r+34TT9Dl70WhmGiKnZHg=",
         "owner": "xinpian-tech",
         "repo": "circt",
-        "rev": "4a1a1ae24590322263cc68e852d975010d72a766",
+        "rev": "bd7cbef9005275a8123b66d7a7bf25f113aefee6",
         "type": "github"
       },
       "original": {
@@ -36,17 +36,17 @@
     "llvm-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1788198821,
-        "narHash": "sha256-1qERhNh9h0fbF4e3IRpAPqnWQXGow5l39z1sda6Lxl8=",
+        "lastModified": 1797039938,
+        "narHash": "sha256-I8YFkTmAdd7VYnhRHOouvwHh8yzM4tGVqvpKmb11pug=",
         "owner": "llvm",
         "repo": "llvm-project",
-        "rev": "e297b52ec9d8b5c38042e53ae5650922717970cd",
+        "rev": "a2ff16f7bae77afb252dc54dc7df4b6a9df12e35",
         "type": "github"
       },
       "original": {
         "owner": "llvm",
         "repo": "llvm-project",
-        "rev": "e297b52ec9d8b5c38042e53ae5650922717970cd",
+        "rev": "a2ff16f7bae77afb252dc54dc7df4b6a9df12e35",
         "type": "github"
       }
     },
