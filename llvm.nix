@@ -71,9 +71,23 @@ let
     buildLlvmPackages = buildLLVMPackages_circt;
   };
 
-  # Optionally tweak the build for libllvm and mlir packages.
+  dropPatches =
+    names: patches:
+    builtins.filter (p: !(builtins.any (n: lib.hasSuffix n (toString p)) names)) patches;
+
+  # Patches carried by older nixpkgs llvmPackages_git that no longer apply to
+  # LLVM a2ff16f7 (either upstreamed or targeting removed test runners).
+  obsoleteLlvmPatches = [
+    "llvm-lit-cfg-add-libs-to-dylib-path.patch"
+    "lit-shell-script-runner-set-dyld-library-path.patch"
+  ];
+
+  # Optionally tweak the build for tblgen, libllvm, and mlir packages.
   llvmPkgs = baseLLVMPkgs.overrideScope (
     selfLLVM: superLLVM: {
+      tblgen = superLLVM.tblgen.overrideAttrs (old: {
+        patches = dropPatches obsoleteLlvmPatches (old.patches or [ ]);
+      });
       libllvm =
         ((noCheck superLLVM.libllvm).override {
           inherit enableSharedLibraries;
@@ -81,6 +95,11 @@ let
           buildLlvmPackages = buildLLVMPackages_circt;
         }).overrideAttrs
           (old: {
+            patches = dropPatches obsoleteLlvmPatches (old.patches or [ ]);
+            postPatch = builtins.replaceStrings
+              [ "patchShebangs test/BugPoint/compile-custom.ll.py" ]
+              [ "" ]
+              (old.postPatch or "");
             passthru = (old.passthru or { }) // {
               inherit buildSharedLibs;
             };
@@ -105,6 +124,7 @@ let
           buildLlvmPackages = buildLLVMPackages_circt;
         }).overrideAttrs
           (old: {
+            patches = dropPatches [ "mlir-tablegen-imported-target.patch" ] (old.patches or [ ]);
             passthru = (old.passthru or { }) // {
               inherit buildSharedLibs;
             };
