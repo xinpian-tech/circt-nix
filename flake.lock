@@ -3,11 +3,11 @@
     "circt-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797209967,
-        "narHash": "sha256-ewRtgit4R7bml9SASnxT38r+34TT9Dl70WhmGiKnZHg=",
+        "lastModified": 1797617425,
+        "narHash": "sha256-vUWFOBCtpMyOR4nJfBhbertuLSA6Rf7NF2pJdR3oHS4=",
         "owner": "xinpian-tech",
         "repo": "circt",
-        "rev": "bd7cbef9005275a8123b66d7a7bf25f113aefee6",
+        "rev": "f8005d71d233cbe622b6c6419cb6fbbb9feeea96",
         "type": "github"
       },
       "original": {
